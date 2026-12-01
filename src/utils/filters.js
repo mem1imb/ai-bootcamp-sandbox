@@ -11,11 +11,17 @@ function filterUsers(users, role, active) {
     return [];
   }
 
+  if (typeof role !== 'string') {
+    return [];
+  }
+
   const activeStatus = active === undefined ? true : active;
   const normalizedRole = role.toLowerCase();
 
   return users.filter((user) => {
-    return user.role.toLowerCase() === normalizedRole && user.active === activeStatus;
+    return typeof user?.role === 'string'
+      && user.role.toLowerCase() === normalizedRole
+      && user.active === activeStatus;
   });
 }
 
